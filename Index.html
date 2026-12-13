@@ -9,19 +9,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ DESIGN TOKENS — Lavender Dashboard (Design.md §2.6) ============ */
+/* ===== TOKEN: UNGU GELAP (Design.md §8 — hanya :root yang berubah) ===== */
 :root{
-  --brand-frame:#8c74c8; --brand-dark:#6b52a8; --brand-light:#a892dc;
-  --brand-soft:#f0ebfa; --brand-pill:#e2d9f5;
-  --slate-btn:#4a4569; --slate-btn-hover:#3a3654;
+  --brand-frame:#5b21b6; --brand-dark:#4c1d95; --brand-light:#8b5cf6;
+  --brand-soft:#f1ecfb; --brand-pill:#e3d9f6;
+  --slate-btn:#3f3260; --slate-btn-hover:#322751;
   --canvas-bg:#f8f6fc; --card-white:#ffffff;
   --card-peach:#fdf1e6; --peach-badge:#f8dfc9; --peach-text:#b4692e;
-  --text-main:#1e293b; --text-heading:#231b38; --text-muted:#7f7a90;
-  --border-light:#e9e4f3;
+  --text-main:#1e293b; --text-heading:#221636; --text-muted:#7c7590;
+  --border-light:#e7e1f3;
   --danger:#e05252; --danger-bg:#fef2f2; --success:#10b981; --success-bg:#ecfdf5;
-  --hover-white:#f1edf9; --pill-bg:#eeeaf6; --pill-hover:#e3ddf0; --pill-text:#5e5873;
-  --thead-bg:#f3f0f9; --row-line:#f2eff8; --row-hover:#faf8fd;
-  --input-off:#eae6f1; --dash:#d9cfef; --label:#475569;
+  --hover-white:#f0ecf8; --pill-bg:#ece7f6; --pill-hover:#e0d8f0; --pill-text:#5c5570;
+  --thead-bg:#f2eff9; --row-line:#f1edf8; --row-hover:#faf8fd;
+  --input-off:#e8e4f1; --dash:#d5c9ec; --label:#475569;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 *{scrollbar-width:thin;scrollbar-color:var(--brand-light) transparent}
@@ -113,7 +113,7 @@ body.sidebar-collapsed .user-card{justify-content:center}
 .btn-white:hover:not(:disabled){background:var(--hover-white)}
 .btn-danger{background:var(--danger-bg);color:var(--danger);border-color:#fecaca}
 .btn-danger:hover:not(:disabled){background:#fee2e2}
-.btn-sm{padding:6px 11px;font-size:11.5px;border-radius:8}
+.btn-sm{padding:6px 11px;font-size:11.5px;border-radius:8px}
 .btn-sm svg{width:13px;height:13px}
 .btn-icon{padding:7px}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
@@ -229,11 +229,38 @@ label.f-label{display:block;font-size:11.5px;font-weight:700;color:var(--label);
 /* Setup */
 #setupScreen{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px;background:linear-gradient(160deg,var(--brand-frame),var(--brand-dark));overflow-y:auto}
 .setup-card{width:min(560px,100%);background:#fff;border-radius:20px;padding:36px 32px;text-align:center;box-shadow:0 20px 25px -5px rgba(0,0,0,.15)}
-.setup-logo{width:64px;height:64px;margin:0 auto 14px;border-radius:16px;background:var(--brand-frame);display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(140,116,200,.4)}
+.setup-logo{width:64px;height:64px;margin:0 auto 14px;border-radius:16px;background:var(--brand-frame);display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(91,33,182,.4)}
 .setup-card h1{margin-bottom:4px}
 .setup-card .tag{font-size:13px;color:var(--text-muted);margin-bottom:20px}
 .tree{background:var(--brand-soft);border:1px solid #ddd2f2;border-radius:12px;padding:14px 16px;text-align:left;font-size:12.5px;font-weight:600;color:var(--brand-dark);margin-bottom:14px;white-space:pre-line}
 .setup-email{font-size:12px;color:var(--text-muted);margin-top:14px}
+/* ===== Tambahan Fase 2A ===== */
+.plan-picker{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.t-in{width:100%;padding:7px 9px;border:1px solid var(--border-light);border-radius:8px;background:var(--canvas-bg);font-size:12.5px;transition:all .2s}
+.t-in:focus{outline:0;border-color:var(--brand-frame);box-shadow:0 0 0 3px var(--brand-soft);background:#fff}
+textarea.t-in{resize:vertical;min-height:56px}
+.tp-group{border:1px solid var(--border-light);border-radius:14px;margin-bottom:14px;overflow:hidden;background:#fff}
+.tp-head{background:var(--brand-soft);padding:12px 16px;display:flex;gap:10px;align-items:flex-start}
+.tp-head .no{width:26px;height:26px;border-radius:8px;background:var(--brand-frame);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
+.tp-head b{font-size:13.5px;color:var(--text-heading);display:block}
+.tp-head .cp{font-size:11.5px;color:var(--text-muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.alloc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.alloc{background:var(--brand-soft);border:1px solid #ddd2f2;border-radius:12px;padding:12px 14px}
+.alloc .a-l{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--brand-dark)}
+.alloc .a-v{font-size:19px;font-weight:800;color:var(--text-heading);margin-top:2px}
+.alloc .a-n{font-size:11px;color:var(--text-muted)}
+.alloc.over{background:var(--danger-bg);border-color:#fecaca}
+.alloc.over .a-l,.alloc.over .a-v{color:var(--danger)}
+.prompt-box{width:100%;min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--canvas-bg);border:1px solid var(--border-light);border-radius:10px;padding:12px;resize:vertical}
+.matrix-wrap{max-height:calc(100vh - 390px);overflow:auto;border:1px solid var(--border-light);border-radius:10px;background:#fff}
+.matrix{border-collapse:separate;border-spacing:0;min-width:1100px;font-size:12.5px}
+.matrix th{position:sticky;top:0;z-index:3;background:var(--thead-bg);padding:9px 8px;font-size:11px;font-weight:700;color:var(--text-muted);border-bottom:1px solid var(--border-light);text-align:center;white-space:nowrap}
+.matrix td{padding:8px;border-bottom:1px solid var(--row-line);text-align:center}
+.matrix th.m-name,.matrix td.m-name{position:sticky;left:0;z-index:2;background:#fff;text-align:left;min-width:280px;max-width:340px;box-shadow:2px 0 4px rgba(0,0,0,.04)}
+.matrix th.m-name{z-index:4;background:var(--thead-bg)}
+.matrix tr:hover td{background:var(--row-hover)}
+.matrix tr:hover td.m-name{background:var(--row-hover)}
+.week-check{width:17px;height:17px;accent-color:var(--brand-frame);cursor:pointer}
 /* Responsif */
 @media(max-width:1024px){.workspace-grid,.form-layout{grid-template-columns:1fr}}
 @media(max-width:768px){
@@ -260,6 +287,7 @@ label.f-label{display:block;font-size:11.5px;font-weight:700;color:var(--label);
   .sidebar,.mobile-bar,.no-print,.header-actions,.toast,#toasts,.modal-backdrop,.sidebar-overlay{display:none!important}
   .main-shell{box-shadow:none;border-radius:0;padding:0;background:#fff;zoom:.65;overflow:visible}
   .card{border:none;box-shadow:none;padding:6px 0}
+  .matrix-wrap{max-height:none;overflow:visible}
 }
 </style>
 </head>
@@ -288,7 +316,7 @@ label.f-label{display:block;font-size:11.5px;font-weight:700;color:var(--label);
   <button class="collapse-btn" id="collapseBtn" title="Ciutkan / lebarkan menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="brand">
     <div class="brand-logo">A</div>
-    <div class="brand-text"><b>ARTHA</b><small>VERSI 2.0 · LAVENDER</small></div>
+    <div class="brand-text"><b>ARTHA</b><small>VERSI 2.0 · DEEP VIOLET</small></div>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="side-footer">
@@ -321,7 +349,7 @@ label.f-label{display:block;font-size:11.5px;font-weight:700;color:var(--label);
 <script>
 'use strict';
 /* ============ State & util ============ */
-const S = { ready:false, email:'', settings:{}, page:'beranda', dash:null, ta:[], rombel:[], murid:null, kurikuler:null, backups:[], info:null };
+const S = { ready:false, email:'', settings:{}, page:'beranda', dash:null, ta:[], rombel:[], murid:null, kurikuler:null, backups:[], info:null, plan:{ kur:'' } };
 const $ = s => document.querySelector(s);
 const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initials = n => String(n||'G').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase() || 'G';
@@ -434,17 +462,17 @@ const MENUS = [
     {id:'murid', t:'Murid', ic:'users'},
     {id:'kurikuler', t:'Kurikuler & Mapel', ic:'book'} ]},
   { group:'Perencanaan', items:[
-    {id:'elemen-cp', t:'Elemen & CP', ic:'target', ph:2, d:'Kelola elemen dan Capaian Pembelajaran per mapel + prompt AI otomatis.'},
-    {id:'analisis-atp', t:'Analisis CP → TP → ATP', ic:'flow', ph:2, d:'Jabarkan CP menjadi Tujuan Pembelajaran dan Alur TP dengan nomor urut tervalidasi.'},
-    {id:'prota', t:'Program Tahunan', ic:'cal', ph:2, d:'Alokasi minggu efektif per tingkat, otomatis untuk reguler & SLB.'},
-    {id:'promes', t:'Program Semester', ic:'grid', ph:2, d:'Matriks centang 30 minggu per ATP, tersimpan rapi sebagai JSON.'},
-    {id:'kktp', t:'KKTP', ic:'check', ph:2, d:'Skala interval ketercapaian TP yang bisa diatur sendiri — kini ikut ter-backup.'} ]},
+    {id:'elemen-cp', t:'Elemen & CP', ic:'target'},
+    {id:'analisis-atp', t:'Analisis CP → TP → ATP', ic:'flow'},
+    {id:'prota', t:'Program Tahunan', ic:'cal'},
+    {id:'promes', t:'Program Semester', ic:'grid'},
+    {id:'kktp', t:'KKTP', ic:'check'} ]},
   { group:'Harian', items:[
-    {id:'penjadwalan', t:'Penjadwalan', ic:'clock', ph:2, d:'Susun jadwal mingguan per rombel dengan slot JP dan kegiatan rutin.'},
-    {id:'pengorganisasian', t:'Pengorganisasian', ic:'clip', ph:2, d:'Minggu efektif, alokasi intra, dan kegiatan ekstrakurikuler per tahun ajaran.'},
-    {id:'presensi', t:'Presensi', ic:'check', ph:2, d:'Matriks kehadiran H/S/I/A per sesi, bisa diberi label mata pelajaran.'},
-    {id:'jurnal', t:'Jurnal Kelas', ic:'doc', ph:2, d:'Jurnal harian multi-entri per rombel, terhubung dengan presensi & jadwal.'},
-    {id:'kaih', t:'7KAIH', ic:'heart', ph:2, d:'Pantauan 7 Kebiasaan Anak Indonesia Hebat per murid per hari.'} ]},
+    {id:'penjadwalan', t:'Penjadwalan', ic:'clock', ph:'2B', d:'Susun jadwal mingguan per rombel dengan slot JP dan kegiatan rutin.'},
+    {id:'pengorganisasian', t:'Pengorganisasian', ic:'clip', ph:'2B', d:'Minggu efektif, alokasi intra, dan kegiatan ekstrakurikuler per tahun ajaran.'},
+    {id:'presensi', t:'Presensi', ic:'check', ph:'2B', d:'Matriks kehadiran H/S/I/A per sesi, bisa diberi label mata pelajaran.'},
+    {id:'jurnal', t:'Jurnal Kelas', ic:'doc', ph:'2B', d:'Jurnal harian multi-entri per rombel, terhubung dengan presensi & jadwal.'},
+    {id:'kaih', t:'7KAIH', ic:'heart', ph:'2B', d:'Pantauan 7 Kebiasaan Anak Indonesia Hebat per murid per hari.'} ]},
   { group:'Penilaian', items:[
     {id:'nilai-intra', t:'Nilai Intrakurikuler', ic:'chart', ph:4, d:'Nilai TP, STS (tengah semester) & SAS (akhir semester) per murid per mapel.'},
     {id:'nilai-koku', t:'Nilai Kokurikuler', ic:'spark', ph:4, d:'Capaian proyek: Berkembang / Cakap / Mahir.'},
@@ -507,7 +535,9 @@ function navigate(id){
   const p = $('#page');
   p.innerHTML = '<div class="loading">Memuat '+esc(meta.t)+'…</div>';
   $('#shell').scrollTop = 0;
-  const R = { beranda:rBeranda, profil:rProfil, 'tahun-ajaran':rTA, rombel:rRombel, murid:rMurid, kurikuler:rKurikuler, backup:rBackup, tentang:rTentang };
+  const R = { beranda:rBeranda, profil:rProfil, 'tahun-ajaran':rTA, rombel:rRombel, murid:rMurid, kurikuler:rKurikuler,
+    'elemen-cp':rElemenCP, 'analisis-atp':rAnalisisATP, prota:rProta, promes:rPromes, kktp:rKKTP,
+    backup:rBackup, tentang:rTentang };
   (R[meta.id] || (()=>rSoon(meta)))(p, meta);
 }
 function closeSidebar(){ document.body.classList.remove('sidebar-open'); }
@@ -550,8 +580,8 @@ async function rBeranda(p){
     '<div class="workspace-grid"><div>'+
       '<div class="folder-grid no-print">'+
         '<button class="folder-card" onclick="navigate(\'murid\')"><div class="fc-top"><div class="fc-ic">'+icon('users')+'</div><span class="folder-chip">Data</span></div><b>Data Murid</b><div class="fc-d">Tambah & kelola murid per rombel</div><div class="fc-f">'+d.counts.muridAktif+' murid aktif →</div></button>'+
-        '<button class="folder-card" onclick="navigate(\'presensi\')"><div class="fc-top"><div class="fc-ic">'+icon('check')+'</div><span class="folder-chip">F2</span></div><b>Presensi</b><div class="fc-d">Kehadiran harian H/S/I/A</div><div class="fc-f">Hadir di Fase 2 →</div></button>'+
-        '<button class="folder-card" onclick="navigate(\'jurnal\')"><div class="fc-top"><div class="fc-ic">'+icon('doc')+'</div><span class="folder-chip">F2</span></div><b>Jurnal Kelas</b><div class="fc-d">Catatan mengajar harian</div><div class="fc-f">Hadir di Fase 2 →</div></button>'+
+        '<button class="folder-card" onclick="navigate(\'elemen-cp\')"><div class="fc-top"><div class="fc-ic">'+icon('flow')+'</div><span class="folder-chip">Baru</span></div><b>Perencanaan</b><div class="fc-d">CP → TP/ATP → Prota → Promes → KKTP</div><div class="fc-f">Mulai menyusun →</div></button>'+
+        '<button class="folder-card" onclick="navigate(\'presensi\')"><div class="fc-top"><div class="fc-ic">'+icon('check')+'</div><span class="folder-chip">F2B</span></div><b>Presensi</b><div class="fc-d">Kehadiran harian H/S/I/A</div><div class="fc-f">Hadir di Fase 2B →</div></button>'+
         '<button class="folder-card peach" onclick="navigate(\'backup\')"><div class="fc-top"><div class="fc-ic">'+icon('db')+'</div><span class="folder-chip">Sistem</span></div><b>Backup & Restore</b><div class="fc-d">Amankan seluruh database</div><div class="fc-f">'+(d.backupTerakhir?('Terakhir '+fmtMs(d.backupTerakhir)):'Belum pernah backup')+' →</div></button>'+
       '</div>'+
       '<div class="card"><h2>'+icon('grid')+' Rombongan Belajar</h2><div class="card-sub">Ringkasan rombel dan jumlah murid aktif.</div>'+
@@ -1024,6 +1054,306 @@ function masterModal(){
   };
 }
 
+/* ============================================================
+   FASE 2A — PERENCANAAN
+   ============================================================ */
+function planPickerHTML(items){
+  const intra = items.filter(k=>/intra/i.test(k.jenis));
+  const opts = intra.map(k=>'<option value="'+k.id+'"'+(k.id===S.plan.kur?' selected':'')+'>'+esc(k.namaKurikuler)+' · '+esc(k.fase||'-')+' '+esc(k.tingkat||'')+'</option>').join('');
+  return '<div class="card no-print"><div class="plan-picker">'+
+    '<div class="field" style="flex:1;min-width:260px"><label class="f-label">Pilih Kurikuler (Intrakurikuler)</label>'+
+    '<select id="planKur">'+(opts||'<option value="">— belum ada kurikuler intra —</option>')+'</select></div>'+
+    '<button class="btn btn-primary" id="planGo"'+(opts?'':' disabled')+'>'+icon('flow')+' Proses</button></div>'+
+    (opts?'':'<div class="info-box" style="margin:12px 0 0">'+icon('info')+'<div>Tambahkan dulu mapel <b>Intrakurikuler</b> di menu Kurikuler & Mapel.</div></div>')+'</div>';
+}
+function bindPicker(p, loader){
+  const go = p.querySelector('#planGo');
+  if(!go) return;
+  go.onclick = async ()=>{
+    S.plan.kur = val('planKur');
+    if(!S.plan.kur) return;
+    go.disabled = true;
+    const body = p.querySelector('#planBody');
+    body.innerHTML = '<div class="loading">Memuat data…</div>';
+    try{ await loader(S.plan.kur, body); }catch(e){ body.innerHTML=''; }
+    go.disabled = false;
+  };
+  if(S.plan.kur && p.querySelector('#planKur option[value="'+S.plan.kur+'"]')) go.click();
+}
+function kurLabel(kurId){
+  const k = (S.kurikuler && S.kurikuler.items || []).find(x=>x.id===kurId);
+  return k ? (k.namaKurikuler+' · '+(k.fase||'-')+' '+(k.tingkat||'')) : '';
+}
+
+/* ---------- Elemen & CP ---------- */
+async function rElemenCP(p){
+  S.kurikuler = await gas('getKurikulerData');
+  p.innerHTML = pageHead('Elemen & Capaian Pembelajaran','Langkah 1 perencanaan: isi elemen dan CP per mapel. Maks 10 elemen.')+
+    planPickerHTML(S.kurikuler.items)+'<div id="planBody"></div>';
+  bindPicker(p, async (kurId, body)=>{
+    const res = await gas('getElemenCP', kurId);
+    let rows = res.items.map(x=>({ id:x.id, elemen:x.elemen, cp:x.cp }));
+    const render = ()=>{
+      const trs = rows.length ? rows.map((r,i)=>
+        '<tr><td style="width:44px"><span class="kode-pill">'+(i+1)+'</span></td>'+
+        '<td style="min-width:180px"><input class="t-in" data-el="'+i+'" value="'+esc(r.elemen)+'" placeholder="mis. Membaca dan Memirsa"></td>'+
+        '<td><textarea class="t-in" data-cp="'+i+'" placeholder="Tempel teks Capaian Pembelajaran fase ini…">'+esc(r.cp)+'</textarea></td>'+
+        '<td class="no-print" style="width:44px"><button class="btn btn-danger btn-sm btn-icon" data-rm="'+i+'" title="Hapus elemen">'+icon('trash')+'</button></td></tr>').join('')
+        : '<tr><td colspan="4"><div class="empty"><div class="e-icon">🎯</div><b>Belum ada elemen</b>Klik Tambah Elemen untuk memulai.</div></td></tr>';
+      body.innerHTML =
+        '<div class="card"><h2>'+icon('target')+' Elemen & CP — '+esc(kurLabel(kurId))+'</h2>'+
+        '<div class="toolbar no-print"><button class="btn btn-white btn-sm" id="elAdd"'+(rows.length>=10?' disabled':'')+'>'+icon('plus')+' Tambah Elemen</button><div class="sp"></div>'+
+        '<button class="btn btn-primary" id="elSave">'+icon('check')+' Simpan Data</button></div>'+
+        '<div class="table-wrap"><table><thead><tr><th>No</th><th>Elemen</th><th>Capaian Pembelajaran (CP)</th><th class="no-print"></th></tr></thead><tbody>'+trs+'</tbody></table></div></div>'+
+        '<div class="card"><h2>'+icon('spark')+' Prompt AI (opsional)</h2><div class="card-sub">Salin prompt ini ke ChatGPT/Gemini untuk membantu merumuskan CP & elemen.</div>'+
+        '<textarea class="prompt-box" id="elPrompt" readonly></textarea>'+
+        '<div style="display:flex;gap:8px;margin-top:10px" class="no-print"><button class="btn btn-white btn-sm" id="elGen">'+icon('spark')+' Generate Prompt</button>'+
+        '<button class="btn btn-slate btn-sm" id="elCopy">'+icon('copy')+' Salin Prompt</button></div></div>';
+      body.querySelectorAll('[data-el]').forEach(inp => inp.oninput = e=>{ rows[+e.target.dataset.el].elemen = e.target.value; });
+      body.querySelectorAll('[data-cp]').forEach(inp => inp.oninput = e=>{ rows[+e.target.dataset.cp].cp = e.target.value; });
+      body.querySelectorAll('[data-rm]').forEach(b => b.onclick = async ()=>{
+        if(rows[+b.dataset.rm].id && !await confirmBox('Hapus elemen','Menghapus elemen juga menghapus TP/ATP, Prota, dan Promes yang menempel padanya. Lanjutkan?','Hapus',true)) return;
+        rows.splice(+b.dataset.rm,1); render();
+      });
+      body.querySelector('#elAdd').onclick = ()=>{ if(rows.length<10){ rows.push({id:'',elemen:'',cp:''}); render(); } };
+      body.querySelector('#elSave').onclick = async function(){
+        this.disabled=true;
+        try{
+          const r = await gas('saveElemenCP', { kurikulerId:kurId, items:rows });
+          rows = r.items.map(x=>({id:x.id,elemen:x.elemen,cp:x.cp}));
+          toast('Elemen & CP tersimpan.'); render();
+        }catch(e){ this.disabled=false; }
+      };
+      body.querySelector('#elGen').onclick = ()=>{
+        const k = (S.kurikuler.items||[]).find(x=>x.id===kurId)||{};
+        const daftar = rows.map((r,i)=>(i+1)+'. Elemen: '+(r.elemen||'(belum diisi)')+'\n   CP: '+(r.cp||'(belum diisi)')).join('\n');
+        body.querySelector('#elPrompt').value =
+          'Anda adalah ahli kurikulum Merdeka. Bantu saya menyempurnakan Elemen dan Capaian Pembelajaran (CP).\n'+
+          'Mata Pelajaran: '+(k.namaKurikuler||'-')+'\nFase: '+(k.fase||'-')+'\nTingkat: '+(k.tingkat||'-')+'\n\n'+
+          'Data saat ini:\n'+(daftar||'(belum ada elemen)')+'\n\n'+
+          'Tugas:\n1. Periksa kesesuaian elemen dengan CP resmi fase ini.\n2. Usulkan perbaikan rumusan CP yang operasional dan terukur.\n3. Jangan menambah elemen di luar struktur resmi mapel ini.\n'+
+          'Sajikan dalam tabel: No | Elemen | CP yang Disempurnakan | Catatan.';
+      };
+      body.querySelector('#elCopy').onclick = ()=>{
+        const t = body.querySelector('#elPrompt').value;
+        if(!t){ toast('Klik Generate Prompt dulu.','err'); return; }
+        copyText(t);
+      };
+    };
+    render();
+  });
+}
+
+/* ---------- Analisis CP → TP → ATP ---------- */
+async function rAnalisisATP(p){
+  S.kurikuler = await gas('getKurikulerData');
+  p.innerHTML = pageHead('Analisis CP → TP → ATP','Langkah 2: jabarkan CP menjadi Tujuan Pembelajaran. No Urut TP harus unik — nomor ATP (mis. 2.1) dihitung otomatis.')+
+    planPickerHTML(S.kurikuler.items)+'<div id="planBody"></div>';
+  bindPicker(p, async (kurId, body)=>{
+    let data = await gas('getAnalisisATP', kurId);
+    const render = ()=>{
+      if(!data.elemenList.length){
+        body.innerHTML = '<div class="card"><div class="empty empty-box"><div class="e-icon">🧩</div><b>Elemen & CP belum diisi</b>Isi dulu di menu Elemen & CP, lalu kembali ke sini.<div style="margin-top:14px"><button class="btn btn-primary btn-sm" onclick="navigate(\'elemen-cp\')">Ke Elemen & CP →</button></div></div></div>';
+        return;
+      }
+      const groups = data.elemenList.map((el,ei)=>{
+        const tps = data.rows.filter(r=>r.elemenId===el.id);
+        const trs = tps.map(r=>{
+          const gi = data.rows.indexOf(r);
+          return '<tr><td><textarea class="t-in" data-tp="'+gi+'" placeholder="Rumusan Tujuan Pembelajaran…">'+esc(r.tp)+'</textarea></td>'+
+            '<td style="min-width:140px"><input class="t-in" data-lm="'+gi+'" value="'+esc(r.lingkupMateri)+'" placeholder="Materi esensial"></td>'+
+            '<td style="width:90px"><input class="t-in" data-nu="'+gi+'" type="number" min="1" value="'+r.noUrut+'"></td>'+
+            '<td style="width:70px"><span class="kode-pill">'+esc(r.atpNo||'—')+'</span></td>'+
+            '<td class="no-print" style="width:44px"><button class="btn btn-danger btn-sm btn-icon" data-rmtp="'+gi+'" title="Hapus TP">'+icon('trash')+'</button></td></tr>';
+        }).join('');
+        return '<div class="tp-group"><div class="tp-head"><div class="no">'+(ei+1)+'</div><div style="flex:1"><b>'+esc(el.elemen||'(elemen tanpa nama)')+'</b><div class="cp">'+esc(el.cp||'')+'</div></div>'+
+          '<button class="btn btn-white btn-sm no-print" data-addtp="'+el.id+'">'+icon('plus')+' TP</button></div>'+
+          '<div class="table-wrap" style="border:0;border-radius:0"><table style="min-width:640px"><thead><tr><th>Tujuan Pembelajaran (TP)</th><th>Lingkup Materi</th><th>No Urut</th><th>ATP</th><th class="no-print"></th></tr></thead>'+
+          '<tbody>'+(trs||'<tr><td colspan="5"><div class="empty" style="padding:20px">Belum ada TP untuk elemen ini.</div></td></tr>')+'</tbody></table></div></div>';
+      }).join('');
+      const preview = data.rows.length ? data.rows.slice().sort((a,b)=>{
+        const pa=String(a.atpNo).split('.'), pb=String(b.atpNo).split('.');
+        for(let i=0;i<2;i++){ const x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0; if(x!==y) return x-y; }
+        return 0;
+      }).map(r=>'<tr><td><span class="kode-pill">'+esc(r.atpNo)+'</span></td><td>'+esc(r.elemen)+'</td><td>'+esc(r.tp)+'</td><td>'+r.noUrut+'</td></tr>').join('')
+        : '<tr><td colspan="4"><div class="empty" style="padding:20px">Belum ada TP.</div></td></tr>';
+      body.innerHTML =
+        '<div class="toolbar no-print"><span class="chip">'+data.rows.length+' TP</span><div class="sp"></div>'+
+        '<button class="btn btn-primary" id="atpSave">'+icon('check')+' Simpan Analisis</button></div>'+
+        groups+
+        '<div class="card"><h2>'+icon('flow')+' Pratinjau Alur (ATP)</h2><div class="card-sub">Urutan alur final berdasarkan No Urut — dipakai Prota, Promes, dan penilaian nanti.</div>'+
+        '<div class="table-wrap"><table style="min-width:560px"><thead><tr><th>ATP</th><th>Elemen</th><th>Tujuan Pembelajaran</th><th>No Urut</th></tr></thead><tbody>'+preview+'</tbody></table></div></div>';
+      body.querySelectorAll('[data-tp]').forEach(t=>t.oninput=e=>{ data.rows[+e.target.dataset.tp].tp=e.target.value; });
+      body.querySelectorAll('[data-lm]').forEach(t=>t.oninput=e=>{ data.rows[+e.target.dataset.lm].lingkupMateri=e.target.value; });
+      body.querySelectorAll('[data-nu]').forEach(t=>t.oninput=e=>{ data.rows[+e.target.dataset.nu].noUrut=parseInt(e.target.value,10)||0; });
+      body.querySelectorAll('[data-addtp]').forEach(b=>b.onclick=()=>{
+        const maxU = data.rows.reduce((m,r)=>Math.max(m,r.noUrut||0),0);
+        data.rows.push({ id:'', elemenId:b.dataset.addtp, tp:'', lingkupMateri:'', noUrut:maxU+1, atpNo:'', elemen:'' });
+        render();
+      });
+      body.querySelectorAll('[data-rmtp]').forEach(b=>b.onclick=async ()=>{
+        const r = data.rows[+b.dataset.rmtp];
+        if(r.id && !await confirmBox('Hapus TP','Menghapus TP juga menghapus baris Prota & Promes untuk TP ini. Lanjutkan?','Hapus',true)) return;
+        data.rows.splice(+b.dataset.rmtp,1); render();
+      });
+      body.querySelector('#atpSave').onclick = async function(){
+        const seen={}, dup=[];
+        data.rows.forEach(r=>{ if(String(r.tp).trim()){ const n=r.noUrut; if(seen[n])dup.push(n); else seen[n]=true; } });
+        if(dup.length){ toast('No Urut duplikat: '+dup.join(', '),'err'); return; }
+        this.disabled=true;
+        try{
+          data = await gas('saveAnalisisATP', { kurikulerId:kurId, items:data.rows.map(r=>({ id:r.id, elemenId:r.elemenId, tp:r.tp, lingkupMateri:r.lingkupMateri, noUrut:r.noUrut })) });
+          toast('Analisis tersimpan ('+data.rows.length+' TP).'); render();
+        }catch(e){ this.disabled=false; }
+      };
+    };
+    render();
+  });
+}
+
+/* ---------- Program Tahunan ---------- */
+async function rProta(p){
+  S.kurikuler = await gas('getKurikulerData');
+  p.innerHTML = pageHead('Program Tahunan','Langkah 3: tentukan semester & jumlah minggu tiap ATP. Alokasi minggu efektif dihitung otomatis (reguler/SLB per tingkat).')+
+    planPickerHTML(S.kurikuler.items)+'<div id="planBody"></div>';
+  bindPicker(p, async (kurId, body)=>{
+    let d = await gas('getProtaData', kurId);
+    const savedMap = {};
+    d.saved.forEach(s=>{ savedMap[s.atpId]=s; });
+    let rows = d.rows.map(r=>{
+      const s = savedMap[r.id]||{};
+      return { atpId:r.id, atpNo:r.atpNo, tp:r.tp, elemen:r.elemen, semester:s.semester||'', jumlahMinggu:s.jumlahMinggu||0, keterangan:s.keterangan||'' };
+    });
+    const render = ()=>{
+      const pakai = { Ganjil:0, Genap:0 };
+      rows.forEach(r=>{ if(pakai[r.semester]!==undefined) pakai[r.semester]+=Number(r.jumlahMinggu)||0; });
+      const alloc = d.alokasi;
+      const aBox = (label, tersedia, terpakai)=>{
+        if(tersedia==null) return '<div class="alloc"><div class="a-l">'+label+'</div><div class="a-v">—</div><div class="a-n">atur tingkat</div></div>';
+        const sisa = tersedia-terpakai;
+        return '<div class="alloc'+(sisa<0?' over':'')+'"><div class="a-l">'+label+'</div><div class="a-v">'+terpakai+' / '+tersedia+'</div><div class="a-n">'+(sisa<0?('lebih '+(-sisa)+' minggu!'):('sisa '+sisa+' minggu'))+'</div></div>';
+      };
+      const trs = rows.length ? rows.map((r,i)=>
+        '<tr><td style="width:70px"><span class="kode-pill">'+esc(r.atpNo)+'</span></td>'+
+        '<td><b style="font-size:12.5px">'+esc(r.tp)+'</b><div style="font-size:11px;color:var(--text-muted)">'+esc(r.elemen)+'</div></td>'+
+        '<td style="width:120px"><select class="t-in" data-sem="'+i+'"><option value="">—</option><option'+(r.semester==='Ganjil'?' selected':'')+'>Ganjil</option><option'+(r.semester==='Genap'?' selected':'')+'>Genap</option></select></td>'+
+        '<td style="width:100px"><input class="t-in" data-mg="'+i+'" type="number" min="0" max="30" value="'+r.jumlahMinggu+'"></td>'+
+        '<td style="min-width:140px"><input class="t-in" data-kt="'+i+'" value="'+esc(r.keterangan)+'" placeholder="opsional"></td></tr>').join('')
+        : '<tr><td colspan="5"><div class="empty"><div class="e-icon">📅</div><b>Belum ada ATP</b>Selesaikan Analisis CP → TP → ATP dulu.</div></td></tr>';
+      body.innerHTML =
+        (alloc?'':'<div class="info-box">'+icon('warn')+'<div>Tingkat kurikuler ini belum diisi. Lengkapi <b>Tingkat</b> di menu Kurikuler & Mapel agar alokasi minggu otomatis muncul.</div></div>')+
+        '<div class="alloc-grid">'+
+          aBox('Ganjil', alloc?alloc.ganjil:null, pakai.Ganjil)+
+          aBox('Genap', alloc?alloc.genap:null, pakai.Genap)+
+          aBox('Total Setahun', alloc?alloc.total:null, pakai.Ganjil+pakai.Genap)+
+          '<div class="alloc"><div class="a-l">Dasar Alokasi</div><div class="a-v" style="font-size:14px">'+esc(d.kurikuler.tingkat||'—')+'</div><div class="a-n">'+esc(d.jenisSekolah)+'</div></div>'+
+        '</div>'+
+        '<div class="card"><h2>'+icon('cal')+' Prota — '+esc(kurLabel(kurId))+'</h2>'+
+        '<div class="toolbar no-print"><div class="sp"></div><button class="btn btn-primary" id="prSave">'+icon('check')+' Simpan Prota</button></div>'+
+        '<div class="table-wrap"><table><thead><tr><th>ATP</th><th>Tujuan Pembelajaran</th><th>Semester</th><th>Jml Minggu</th><th>Keterangan</th></tr></thead><tbody>'+trs+'</tbody></table></div></div>';
+      body.querySelectorAll('[data-sem]').forEach(s=>s.onchange=e=>{ rows[+e.target.dataset.sem].semester=e.target.value; render(); });
+      body.querySelectorAll('[data-mg]').forEach(s=>s.oninput=e=>{ rows[+e.target.dataset.mg].jumlahMinggu=parseInt(e.target.value,10)||0; });
+      body.querySelectorAll('[data-mg]').forEach(s=>s.onchange=()=>render());
+      body.querySelectorAll('[data-kt]').forEach(s=>s.oninput=e=>{ rows[+e.target.dataset.kt].keterangan=e.target.value; });
+      const sv = body.querySelector('#prSave');
+      if(sv) sv.onclick = async function(){
+        this.disabled=true;
+        try{
+          d = await gas('saveProtaData', { kurikulerId:kurId, items:rows });
+          const sm={}; d.saved.forEach(s=>{ sm[s.atpId]=s; });
+          rows = d.rows.map(r=>{ const s=sm[r.id]||{}; return { atpId:r.id, atpNo:r.atpNo, tp:r.tp, elemen:r.elemen, semester:s.semester||'', jumlahMinggu:s.jumlahMinggu||0, keterangan:s.keterangan||'' }; });
+          toast('Prota tersimpan.'); render();
+        }catch(e){ this.disabled=false; }
+      };
+    };
+    render();
+  });
+}
+
+/* ---------- Program Semester ---------- */
+async function rPromes(p){
+  S.kurikuler = await gas('getKurikulerData');
+  p.innerHTML = pageHead('Program Semester','Langkah 4: distribusikan ATP ke minggu ke-1…30. Centang = minggu pelaksanaan. Jumlah centang dibandingkan dengan alokasi Prota.')+
+    planPickerHTML(S.kurikuler.items)+'<div id="planBody"></div>';
+  bindPicker(p, async (kurId, body)=>{
+    let sem = 'Ganjil';
+    const load = async ()=>{
+      const d = await gas('getPromesData', kurId, sem);
+      const rows = d.rows.map(r=>({ atpId:r.atpId, atpNo:r.atpNo, tp:r.tp, elemen:r.elemen, target:r.jumlahMingguProta, checks:r.checks.slice() }));
+      const render = ()=>{
+        const pills = ['Ganjil','Genap'].map(s=>'<button class="pill-btn'+(sem===s?' active':'')+'" data-sem="'+s+'">Semester '+s+'</button>').join('');
+        const head = '<tr><th class="m-name">ATP / Tujuan Pembelajaran</th><th>Target</th>'+
+          Array.from({length:30},(_,i)=>'<th>M'+(i+1)+'</th>').join('')+'<th>✓</th></tr>';
+        const trs = rows.length ? rows.map((r,ri)=>{
+          const n = r.checks.reduce((a,b)=>a+b,0);
+          const ok = r.target>0 && n===r.target;
+          return '<tr><td class="m-name"><span class="kode-pill">'+esc(r.atpNo)+'</span> <span style="font-size:12px">'+esc(r.tp)+'</span></td>'+
+            '<td><span class="badge b-off">'+r.target+' mg</span></td>'+
+            r.checks.map((c,ci)=>'<td><input type="checkbox" class="week-check" data-r="'+ri+'" data-c="'+ci+'"'+(c?' checked':'')+'></td>').join('')+
+            '<td><span class="badge '+(ok?'b-h':(n>r.target?'b-a':'b-s'))+'">'+n+'</span></td></tr>';
+        }).join('') : '<tr><td class="m-name" colspan="33"><div class="empty"><div class="e-icon">🗓️</div><b>Belum ada ATP di semester '+sem+'</b>Isi semester & jumlah minggu di menu Program Tahunan dulu.</div></td></tr>';
+        body.innerHTML =
+          '<div class="toolbar no-print">'+pills+'<div class="sp"></div>'+
+          '<button class="btn btn-primary" id="pmSave"'+(rows.length?'':' disabled')+'>'+icon('check')+' Simpan Promes</button></div>'+
+          '<div class="card" style="padding:14px"><div class="matrix-wrap"><table class="matrix"><thead>'+head+'</thead><tbody>'+trs+'</tbody></table></div>'+
+          '<div class="info-box" style="margin:12px 0 0">'+icon('info')+'<div>Badge kanan: <span class="badge b-h">hijau</span> = sesuai target Prota · <span class="badge b-s">oranye</span> = kurang · <span class="badge b-a">merah</span> = melebihi target.</div></div></div>';
+        body.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{ sem=b.dataset.sem; body.innerHTML='<div class="loading">Memuat…</div>'; load(); });
+        body.querySelectorAll('.week-check').forEach(c=>c.onchange=e=>{
+          const ri=+e.target.dataset.r, ci=+e.target.dataset.c;
+          rows[ri].checks[ci]=e.target.checked?1:0;
+          const n = rows[ri].checks.reduce((a,b)=>a+b,0);
+          const badge = e.target.closest('tr').lastElementChild.firstElementChild;
+          const ok = rows[ri].target>0 && n===rows[ri].target;
+          badge.className='badge '+(ok?'b-h':(n>rows[ri].target?'b-a':'b-s'));
+          badge.textContent=n;
+        });
+        const sv = body.querySelector('#pmSave');
+        if(sv) sv.onclick = async function(){
+          this.disabled=true;
+          try{
+            await gas('savePromesData', { kurikulerId:kurId, semester:sem, rows:rows.map(r=>({atpId:r.atpId,checks:r.checks})) });
+            toast('Promes '+sem+' tersimpan.'); this.disabled=false;
+          }catch(e){ this.disabled=false; }
+        };
+      };
+      render();
+    };
+    await load();
+  });
+}
+
+/* ---------- KKTP ---------- */
+const KKTP_LABELS_ = ['Belum Tuntas','Remedial','Tuntas','Pengayaan'];
+const KKTP_DEFAULT_ = [{min:0,max:54},{min:55,max:69},{min:70,max:84},{min:85,max:100}];
+async function rKKTP(p){
+  const res = await gas('getKKTPScale');
+  let scale = (res.scale || KKTP_DEFAULT_).map(x=>({min:x.min,max:x.max}));
+  const render = ()=>{
+    const rows = scale.map((s,i)=>
+      '<tr><td><span class="badge '+(['b-a','b-s','b-h','b-active'][i])+'">'+KKTP_LABELS_[i]+'</span></td>'+
+      '<td style="width:110px"><input class="t-in" data-kmin="'+i+'" type="number" min="0" max="100" value="'+s.min+'"></td>'+
+      '<td style="width:110px"><input class="t-in" data-kmax="'+i+'" type="number" min="0" max="100" value="'+s.max+'"></td>'+
+      '<td style="font-size:12px;color:var(--text-muted)">'+(i===0?'Perlu bimbingan menyeluruh':i===1?'Ulangi bagian yang belum tuntas':i===2?'Lanjut ke TP berikutnya':'Perdalam & perluas materi')+'</td></tr>').join('');
+    p.innerHTML =
+      pageHead('Kriteria Ketercapaian TP (KKTP)','Skala interval berlaku untuk seluruh mapel. Kini tersimpan di database — ikut ter-backup & restore.',
+        '<button class="btn btn-white" id="kkDef">Kembalikan Bawaan</button>'+
+        '<button class="btn btn-primary" id="kkSave">'+icon('check')+' Simpan Skala</button>')+
+      '<div class="card"><h2>'+icon('check')+' Skala Interval</h2><div class="card-sub">Empat kategori, rentang 0–100, tidak boleh tumpang tindih.</div>'+
+      '<div class="table-wrap"><table style="min-width:520px"><thead><tr><th>Kategori</th><th>Min</th><th>Maks</th><th>Tindak Lanjut</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+scale.map((s,i)=>'<span class="chip">'+KKTP_LABELS_[i]+' · '+s.min+'–'+s.max+'</span>').join('')+'</div></div>'+
+      '<div class="info-box">'+icon('info')+'<div>Nilai KKTP per mapel diatur di menu <b>Kurikuler & Mapel</b> (kolom KKTP). Skala ini akan dipakai modul Penilaian & Rapor di Fase 4 untuk memberi label capaian otomatis.</div></div>';
+    p.querySelectorAll('[data-kmin]').forEach(inp=>inp.oninput=e=>{ scale[+e.target.dataset.kmin].min=parseInt(e.target.value,10)||0; });
+    p.querySelectorAll('[data-kmax]').forEach(inp=>inp.oninput=e=>{ scale[+e.target.dataset.kmax].max=parseInt(e.target.value,10)||0; });
+    $('#kkSave').onclick = async function(){
+      this.disabled=true;
+      try{ const r = await gas('saveKKTPScale', scale); scale=r.scale; toast('Skala KKTP tersimpan.'); render(); }
+      catch(e){ this.disabled=false; }
+    };
+    $('#kkDef').onclick = ()=>{ scale = KKTP_DEFAULT_.map(x=>({min:x.min,max:x.max})); render(); toast('Skala bawaan dimuat — klik Simpan untuk menerapkan.'); };
+  };
+  render();
+}
+
 /* ============ Backup ============ */
 async function rBackup(p){
   const [list, info] = await Promise.all([gas('getDaftarBackup'), gas('getWorkspaceInfo')]);
@@ -1040,7 +1370,7 @@ async function rBackup(p){
     pageHead('Backup & Restore','Amankan seluruh database ke Drive atau ke file .json di komputer.',
       '<button class="btn btn-white" id="bkNowFile">'+icon('down')+' Unduh .json Sekarang</button>'+
       '<button class="btn btn-primary" id="bkNow">'+icon('db')+' Buat Backup</button>')+
-    '<div class="info-box">'+icon('shield')+'<div><b>Backup mencakup SELURUH sheet database</b> — termasuk modul fase berikutnya. Foto/logo (file Drive) tidak ikut. Database-mu: <a href="'+esc(info.databaseUrl)+'" target="_blank">buka Artha_database ↗</a></div></div>'+
+    '<div class="info-box">'+icon('shield')+'<div><b>Backup mencakup SELURUH sheet database</b> — termasuk ElemenCP, ATP, Prota, Promes, dan skala KKTP. Foto/logo (file Drive) tidak ikut. Database-mu: <a href="'+esc(info.databaseUrl)+'" target="_blank">buka Artha_database ↗</a></div></div>'+
     '<div class="card"><h2>'+icon('db')+' Backup di Google Drive</h2><div class="card-sub">Tersimpan di folder ARTHA / Backup sebagai salinan spreadsheet.</div>'+
     '<div class="table-wrap"><table><thead><tr><th>Nama Backup</th><th>Dibuat</th><th class="no-print">Aksi</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
     '<div class="card peach"><h2>'+icon('warn')+' Pulihkan dari File .json</h2><div class="card-sub" style="color:var(--peach-text)">Punya file backup ARTHA (atau ANGULA — skemanya kompatibel)? Pulihkan di sini. <b>Restore mengganti seluruh data saat ini</b>; backup pengaman “sebelum_restore” dibuat otomatis.</div>'+
@@ -1079,8 +1409,9 @@ async function rTentang(p){
       '<p class="sub" style="margin:8px auto 0;max-width:480px;font-size:13px;color:var(--text-muted)">Penyatuan ARUNDA (perencanaan & SLB) dan ANGULA (operasional harian) dalam satu aplikasi administrasi guru. Data 100% di Google Drive pribadimu.</p>'+
       '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span class="chip">'+esc(info?info.version:'2.0.0')+'</span><span class="chip" style="background:var(--success-bg);color:var(--success)">'+esc(info?info.email:'')+'</span></div></div>'+
     '<div class="card"><h2>'+icon('flow')+' Peta Jalan Pengembangan</h2><div class="card-sub">Dibangun bertahap agar setiap fase teruji sebelum lanjut.</div>'+
-      '<div class="rm done"><div class="n">✓</div><div><b>Fase 1 — Fondasi</b><span>Tema Lavender, workspace, profil, periode, rombel, murid, kurikuler, backup.</span></div></div>'+
-      '<div class="rm next"><div class="n">2</div><div><b>Fase 2 — Perencanaan & Harian</b><span>Elemen CP → ATP → Prota → Promes → KKTP, jadwal, presensi, jurnal, 7KAIH.</span></div></div>'+
+      '<div class="rm done"><div class="n">✓</div><div><b>Fase 1 — Fondasi</b><span>Workspace, profil, periode, rombel, murid, kurikuler, backup.</span></div></div>'+
+      '<div class="rm done"><div class="n">✓</div><div><b>Fase 2A — Perencanaan</b><span>Elemen & CP → Analisis TP/ATP → Prota → Promes → KKTP (ID-based).</span></div></div>'+
+      '<div class="rm next"><div class="n">2B</div><div><b>Fase 2B — Harian</b><span>Pengorganisasian, penjadwalan, presensi, jurnal, 7KAIH.</span></div></div>'+
       '<div class="rm next"><div class="n">3</div><div><b>Fase 3 — SLB & Asisten AI</b><span>Asesmen disabilitas, IAP 112 butir, gaya belajar, kesiapan fase, PPI, RPM/LKPD/Soal.</span></div></div>'+
       '<div class="rm next"><div class="n">4</div><div><b>Fase 4 — Penilaian & Dokumen</b><span>Nilai intra/koku/ekskul, rapor + deskripsi otomatis, dokumen & statistik.</span></div></div>'+
       '<div class="rm next"><div class="n">5</div><div><b>Fase 5 — Migrasi Data Lama</b><span>Impor data ARUNDA lama (nama → ID) dengan dry-run aman.</span></div></div></div>'+
