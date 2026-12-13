@@ -1,0 +1,6 @@
+node_modules/**
+**/*.md
+REFERENSI_ARTHA/**
+.env
+.DS_Store
+*.log
