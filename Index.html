@@ -316,7 +316,7 @@ textarea.t-in{resize:vertical;min-height:56px}
   <button class="collapse-btn" id="collapseBtn" title="Ciutkan / lebarkan menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="brand">
     <div class="brand-logo">A</div>
-    <div class="brand-text"><b>ARTHA</b><small>VERSI 2.0 · DEEP VIOLET</small></div>
+    <div class="brand-text"><b>ARTHA</b><small>VERSI 2.0 · F2A · UNGU GELAP</small></div>
   </div>
   <nav class="nav" id="nav"></nav>
   <div class="side-footer">
@@ -348,6 +348,7 @@ textarea.t-in{resize:vertical;min-height:56px}
 
 <script>
 'use strict';
+const CLIENT_VERSION = '2.0.0-F2A';
 /* ============ State & util ============ */
 const S = { ready:false, email:'', settings:{}, page:'beranda', dash:null, ta:[], rombel:[], murid:null, kurikuler:null, backups:[], info:null, plan:{ kur:'' } };
 const $ = s => document.querySelector(s);
@@ -360,7 +361,11 @@ function gas(fn){
   return new Promise((res,rej)=>{
     google.script.run
       .withSuccessHandler(res)
-      .withFailureHandler(e=>{ toast((e&&e.message)||String(e),'err'); rej(e); })[fn].apply(google.script.run, args);
+      .withFailureHandler(e=>{
+        let m = (e&&e.message)||String(e);
+        if(/not found|is not a function|unknown/i.test(m)) m = 'Backend belum diperbarui ('+m+'). Tempel blok FASE 2A di paling bawah Code.gs, lalu clasp push dan deploy versi baru.';
+        toast(m,'err'); rej(new Error(m));
+      })[fn].apply(google.script.run, args);
   });
 }
 function toast(msg,type){
@@ -368,7 +373,7 @@ function toast(msg,type){
   t.className='toast '+(type==='err'?'err':'ok');
   t.innerHTML='<span class="td"></span><span>'+esc(msg)+'</span>';
   $('#toasts').appendChild(t);
-  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),320); }, type==='err'?5200:3200);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),320); }, type==='err'?6200:3200);
 }
 function openModal(html,small){
   closeModal();
@@ -528,6 +533,15 @@ function refreshIdentity(){
   $('#sideRole').textContent = s.Penugasan || 'Guru Kelas';
   $('#sideAv').innerHTML = s.FotoGuruUrl ? '<img src="'+s.FotoGuruUrl+'" alt="">' : esc(initials(s.NamaGuru));
 }
+function showPageError(p, meta, e){
+  const msg = (e && e.message) || String(e);
+  const backend = /not found|is not a function|Backend belum/i.test(msg);
+  p.innerHTML = pageHead(meta.t, esc(meta.group||'')) +
+    '<div class="card"><div class="empty empty-box"><div class="e-icon">⚠️</div><b>Halaman gagal dimuat</b>'+
+    '<p style="max-width:540px;margin:6px auto 14px">'+esc(msg)+'</p>'+
+    (backend?'<div class="info-box" style="max-width:540px;margin:0 auto 14px;text-align:left">'+icon('info')+'<div>Fungsi backend Fase 2A belum ada di Code.gs. Tempel blok FASE 2A di paling bawah Code.gs, lalu <b>clasp push</b> → Deploy → Manage deployments → versi baru.</div></div>':'')+
+    '<button class="btn btn-primary" onclick="navigate(\''+meta.id+'\')">Coba lagi</button></div></div>';
+}
 function navigate(id){
   const meta = PAGE_INDEX[id] || PAGE_INDEX.beranda;
   S.page = meta.id;
@@ -538,7 +552,9 @@ function navigate(id){
   const R = { beranda:rBeranda, profil:rProfil, 'tahun-ajaran':rTA, rombel:rRombel, murid:rMurid, kurikuler:rKurikuler,
     'elemen-cp':rElemenCP, 'analisis-atp':rAnalisisATP, prota:rProta, promes:rPromes, kktp:rKKTP,
     backup:rBackup, tentang:rTentang };
-  (R[meta.id] || (()=>rSoon(meta)))(p, meta);
+  const fn = R[meta.id] || rSoon;
+  try { Promise.resolve(fn(p, meta)).catch(e => showPageError(p, meta, e)); }
+  catch(e){ showPageError(p, meta, e); }
 }
 function closeSidebar(){ document.body.classList.remove('sidebar-open'); }
 $('#hamb').onclick = ()=>document.body.classList.add('sidebar-open');
@@ -1075,7 +1091,12 @@ function bindPicker(p, loader){
     go.disabled = true;
     const body = p.querySelector('#planBody');
     body.innerHTML = '<div class="loading">Memuat data…</div>';
-    try{ await loader(S.plan.kur, body); }catch(e){ body.innerHTML=''; }
+    try{ await loader(S.plan.kur, body); }
+    catch(e){
+      body.innerHTML = '<div class="card"><div class="empty empty-box"><div class="e-icon">⚠️</div><b>Gagal memuat data</b>'+
+        '<p style="max-width:520px;margin:6px auto 14px">'+esc((e&&e.message)||e)+'</p>'+
+        '<button class="btn btn-primary btn-sm" onclick="document.getElementById(\'planGo\').click()">Coba lagi</button></div></div>';
+    }
     go.disabled = false;
   };
   if(S.plan.kur && p.querySelector('#planKur option[value="'+S.plan.kur+'"]')) go.click();
@@ -1407,7 +1428,7 @@ async function rTentang(p){
       '<div class="setup-logo" style="margin-bottom:12px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4.5 12.5a5 5 0 0 1 7-7l.5.5.5-.5a5 5 0 0 1 7 7Z"/></svg></div>'+
       '<h1>ARTHA <span style="color:var(--brand-frame)">v.2</span></h1>'+
       '<p class="sub" style="margin:8px auto 0;max-width:480px;font-size:13px;color:var(--text-muted)">Penyatuan ARUNDA (perencanaan & SLB) dan ANGULA (operasional harian) dalam satu aplikasi administrasi guru. Data 100% di Google Drive pribadimu.</p>'+
-      '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span class="chip">'+esc(info?info.version:'2.0.0')+'</span><span class="chip" style="background:var(--success-bg);color:var(--success)">'+esc(info?info.email:'')+'</span></div></div>'+
+      '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><span class="chip">Frontend '+CLIENT_VERSION+'</span><span class="chip" style="background:var(--success-bg);color:var(--success)">'+esc(info?info.email:'')+'</span></div></div>'+
     '<div class="card"><h2>'+icon('flow')+' Peta Jalan Pengembangan</h2><div class="card-sub">Dibangun bertahap agar setiap fase teruji sebelum lanjut.</div>'+
       '<div class="rm done"><div class="n">✓</div><div><b>Fase 1 — Fondasi</b><span>Workspace, profil, periode, rombel, murid, kurikuler, backup.</span></div></div>'+
       '<div class="rm done"><div class="n">✓</div><div><b>Fase 2A — Perencanaan</b><span>Elemen & CP → Analisis TP/ATP → Prota → Promes → KKTP (ID-based).</span></div></div>'+

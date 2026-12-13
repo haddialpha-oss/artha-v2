@@ -1391,12 +1391,14 @@ function saveProtaData(payload) {
     const shP = getOrCreateSheet_(ss, 'Promes', PROMES_HEADERS_);
     const lr = shP.getLastRow();
     if (lr > 1) {
-      const rows = readSheetObjects_(ss, 'Promes', PROMES_HEADERS_);
+      const nCol = Math.max(shP.getLastColumn(), PROMES_HEADERS_.length);
+      const hdrs = shP.getRange(1, 1, 1, nCol).getValues()[0].map(h => String(h || '').trim());
+      const iK = hdrs.indexOf('KurikulerID'), iA = hdrs.indexOf('AtpID'), iS = hdrs.indexOf('Semester');
+      const vals = shP.getRange(2, 1, lr - 1, nCol).getValues();
       const del = [];
-      const all = shP.getRange(2, 1, lr - 1, 1).getValues();
-      rows.forEach((r, i) => {
-        if (String(r.KurikulerID) !== kurId) return;
-        if (!validPair[String(r.AtpID) + '|' + String(r.Semester)]) del.push(i + 2);
+      vals.forEach((r, i) => {
+        if (String(r[iK]) !== kurId) return;
+        if (!validPair[String(r[iA]) + '|' + String(r[iS])]) del.push(i + 2);
       });
       deleteRowsBatch_(shP, del);
     }
@@ -1437,30 +1439,27 @@ function savePromesData(payload) {
     if (!kurId) throw new Error('Kurikuler belum dipilih.');
     const sh = getOrCreateSheet_(ss, 'Promes', PROMES_HEADERS_);
     const now = new Date().toISOString();
-    const kirim = {};
     const objs = [];
     (Array.isArray(payload.rows) ? payload.rows : []).forEach(r => {
       const atpId = String(r.atpId || '').trim();
       if (!atpId) return;
-      kirim[atpId] = true;
       const checks = [];
       for (let i = 0; i < 30; i++) checks.push((r.checks && (r.checks[i] === 1 || r.checks[i] === true)) ? 1 : 0);
       objs.push({ ID: 'PRM-' + kurId + '-' + sem + '-' + atpId, KurikulerID: kurId, AtpID: atpId, Semester: sem,
         MingguJson: JSON.stringify(checks), UpdatedAt: now });
     });
-    // Hapus baris semester ini yang tidak dikirim, lalu tulis semua.
+    // Hapus seluruh baris kurikuler+semester ini, lalu tulis ulang dari objs.
     const lr = sh.getLastRow();
     if (lr > 1) {
-      const rows = readSheetObjects_(ss, 'Promes', PROMES_HEADERS_);
+      const nCol = Math.max(sh.getLastColumn(), PROMES_HEADERS_.length);
+      const hdrs = sh.getRange(1, 1, 1, nCol).getValues()[0].map(h => String(h || '').trim());
+      const iK = hdrs.indexOf('KurikulerID'), iS = hdrs.indexOf('Semester');
+      const vals = sh.getRange(2, 1, lr - 1, nCol).getValues();
       const del = [];
-      rows.forEach((r, i) => {
-        if (String(r.KurikulerID) === kurId && String(r.Semester) === sem && !kirim[String(r.AtpID)]) del.push(i + 2);
+      vals.forEach((r, i) => {
+        if (String(r[iK]) === kurId && String(r[iS]) === sem) del.push(i + 2);
       });
       deleteRowsBatch_(sh, del);
-      const sisa = readSheetObjects_(ss, 'Promes', PROMES_HEADERS_);
-      const del2 = [];
-      sisa.forEach((r, i) => { if (String(r.KurikulerID) === kurId && String(r.Semester) === sem && kirim[String(r.AtpID)]) del2.push(i + 2); });
-      deleteRowsBatch_(sh, del2);
     }
     if (objs.length) {
       const start = sh.getLastRow() + 1;
